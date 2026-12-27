@@ -1,0 +1,37 @@
+/* dune's sunday colours by day and moody's graphite, gold and orange by night, like the app. */
+:root {
+  color-scheme: light dark;
+  --page: #e4dacb; --panel: #d8c8ad; --edge: #b9a688; --ink: #221e1a; --soft: #5d5143; --link: #8a3f1f; --lamp: #dd9b7c;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --page: #2b2b2d; --panel: #39393c; --edge: #505055; --ink: #f4efe6; --soft: #bdb5a8; --link: #dcbc7a; --lamp: #e07a2b; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--page); color: var(--ink);
+  font: 1.0625rem/1.6 "Avenir Next", Avenir, -apple-system, "Segoe UI", sans-serif;
+  padding-inline: max(20px, env(safe-area-inset-left));
+}
+header, main, footer { max-width: 40rem; margin-inline: auto; }
+header { display: flex; justify-content: space-between; align-items: center; padding-block: 24px; }
+.name { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.25rem; }
+.name::before { content: ""; width: 18px; height: 18px; border-radius: 50%; background: var(--lamp); box-shadow: 0 0 0 4px var(--panel), 0 0 0 5px var(--edge); }
+nav { display: flex; gap: 20px; }
+nav a { padding-block: 10px; }
+nav a[aria-current] { color: var(--ink); text-decoration: none; font-weight: 600; }
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; border-radius: 4px; }
+h1 { font-size: clamp(2.1rem, 8vw, 3.25rem); line-height: 1.08; letter-spacing: -.02em; margin: 40px 0 16px; text-wrap: balance; }
+h2 { font-size: 1.3rem; line-height: 1.3; margin: 44px 0 8px; }
+p, ul { margin: 0 0 14px; }
+ul { padding-inline-start: 1.2em; }
+li { margin-bottom: 6px; }
+.lead { font-size: 1.2rem; line-height: 1.5; }
+/* The row of keys from the app's professional controls. */
+.keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 32px 0 8px; }
+.keys div { background: var(--panel); border: 1px solid var(--edge); border-radius: 14px; padding: 12px 8px; text-align: center; }
+.keys dt { font-size: .875rem; color: var(--soft); }
+.keys dd { margin: 0; font-weight: 600; }
+@media (max-width: 420px) { .keys { grid-template-columns: repeat(2, 1fr); } }
+footer { margin-top: 56px; padding-block: 20px 40px; border-top: 1px solid var(--edge); color: var(--soft); font-size: .9375rem; }
